@@ -1,6 +1,5 @@
-const { http, HttpResponse, delay } = require('msw');
-const { setupServer } = require('msw/node');
-const user = require('./mocks/user.json');
+import { http, HttpResponse, delay } from 'msw';
+import { setupServer } from 'msw/node';
  
 let requestCount = 0
 const userStore = {
@@ -132,7 +131,7 @@ const server = setupServer(
 
 const listenMock = () => {
   // Start the interception.
-  server.listen()
-}
+  server.listen();
+};
 
-module.exports = listenMock;
+export default listenMock;
